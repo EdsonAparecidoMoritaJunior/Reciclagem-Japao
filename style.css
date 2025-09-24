@@ -1,0 +1,199 @@
+:root{
+    --bg: #E8F5E9; /* fundo verde claro */
+    --header-height: 90px;
+    --max-width: 900px;
+    --radius: 12px;
+    --shadow: 0 6px 18px rgba(0,0,0,0.08);
+  }
+  
+  /* Reset */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color:#111;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  
+  /* Header */
+  .site-header{
+    height: var(--header-height);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    position:static;
+    top:0;
+    z-index:10;
+    /* transparência para destacar o topo */
+    background: #4CAF50;
+    box-shadow: 0 2px 8px rgba(34, 188, 13, 0.06);
+    padding: 0 12px;
+  }
+  .site-header h1{
+    font-family: 'Amatic SC', cursive;
+    color:#000;               
+    font-size:5rem;         /* aumenta o título */
+    font-weight:700;
+    letter-spacing:0.6px;
+    margin:0;
+    width:100%;
+    text-align:center;
+    max-width:var(--max-width);
+    padding: 8px 0;
+  }
+
+  p {
+    margin-bottom: 16px;   /* espaço abaixo de cada parágrafo */
+    line-height: 1.6;      /* altura das linhas */
+    text-align: justify;   /* justificar o texto */
+  }
+    
+  /* Home - menu central */
+  .home{
+    min-height: calc(100vh - var(--header-height));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 12px;
+  }
+  .menu{
+    width:100%;
+    max-width:var(--max-width);
+  }
+  
+  /* Botões (blocos) */
+  .menu-button{
+    display:block;
+    text-decoration:none;
+    text-align:center;
+    padding:26px 18px;
+    margin:10px auto;
+    border-radius:var(--radius);
+    font-size:1.25rem;
+    font-weight:600;
+    box-shadow: var(--shadow);
+    transition: transform .14s ease, box-shadow .14s ease, opacity .12s ease;
+    line-height:1.2;
+  }
+  
+  /* texto japonês */
+  .menu-button .jp{ display:block; font-size:0.85rem; font-weight:500; margin-top:6px; opacity:0.95; }
+  
+  /* Hover / focus */
+  .menu-button:hover, .menu-button:focus{
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    opacity:0.98;
+    outline: none;
+  }
+  
+  /* Cores dos botões conforme sua ordem */
+  .btn-introducao{ background:#FFD54F; color:#000; }       /* amarelo */
+  .btn-queimavel{ background:#E53935; color:#fff; }        /* vermelho */
+  .btn-plastico{ background:#ffffff; color:#000; border:2px solid #d6d6d6; } /* branco */
+  .btn-reciclavel{ background:#1E88E5; color:#fff; }       /* azul */
+  .btn-metalicos{ background:#BDBDBD; color:#000; }        /* cinza */
+  .btn-toxico{ background:#8E24AA; color:#fff; }           /* roxo */
+  .btn-aterrar{ background:#43A047; color:#fff; }          /* verde (mais escuro) */
+  
+  /* Conteúdo das páginas internas */
+  .content{
+    padding:28px 16px;
+    display:flex;
+    justify-content:center;
+  }
+  .page{
+    width:100%;
+    max-width:var(--max-width);
+    background: rgba(255,255,255,0.85);
+    padding:22px;
+    border-radius:10px;
+    box-shadow: var(--shadow);
+  }
+  .page h2{
+    margin-bottom:14px;
+    font-size:1.4rem;
+    color:#0b3a1f;
+  }
+  
+  /* galeria de imagens */
+  .image-gallery{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    align-items:center;
+    margin-bottom:16px;
+  }
+  .image-gallery img{
+    max-width:75%;
+    width:60%;
+    height:auto;
+    border-radius:8px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    border:1px solid rgba(0,0,0,0.06);
+  }
+  .image-gallery-plastico{
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap; /* quebra linha se a tela for pequena */
+    align-items: flex-start; /* garante que as imagens fiquem alinhadas no topo */
+  }
+  
+  .plastico-img{
+    height: 110px; /* define altura */
+    object-fit: cover; /* mantém proporção */
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  
+  .foto-legenda{
+    text-align: center;
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 5px;
+  }
+  
+  
+  
+  /* texto de descrição */
+  .description{
+    font-size:1rem;
+    line-height:1.6;
+    color:#222;
+    margin-bottom:20px;
+  }
+  
+  /* botão voltar */
+  .back-home{
+    display:inline-block;
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:8px;
+    background:#0b8457;
+    color:#fff;
+    font-weight:600;
+    box-shadow: 0 6px 18px rgba(11,132,87,0.16);
+  }
+  
+  /* responsivo */
+  @media (max-width:520px){
+    .menu-button{ font-size:1.05rem; padding:18px 12px; border-radius:10px; }
+    .site-header h1{ font-size:1.25rem; }
+    .page{ padding:16px; }
+    .image-gallery img{ width:96%; }
+  }
+  
+  .exemplos {
+    list-style: none;
+    padding: 0;
+  }
+  .exemplos li {
+    margin: 6px 0;
+    font-size: 1.1em;
+  }
+  
